@@ -3,7 +3,7 @@
 
 # Unity 기반 프로젝트
 
-### 1. 4지선다 BGM 맞추기 게임 프로젝트
+### [1. 4지선다 BGM 맞추기 게임 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/BGM-Game-Wiki)
 
 ### 2. 보드게임 "Clue" 와 숫자야구를 결합한 게임 (HCI 프로젝트)
 
