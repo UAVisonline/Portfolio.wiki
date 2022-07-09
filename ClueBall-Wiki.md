@@ -35,7 +35,7 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
 ....
 33  public void set_number_of_choice(int value) // y_pos 설정을 위한 함수 (전체 보기의 갯수를 불러온다)
 
-39  public override void set_button_event(int index, CommandObject value, string str = "")
+39  public override void set_button_event(int index, CommandObject value, string str = "") // 오버라이딩
     {
         ........
         int tmp = current_button;
@@ -59,7 +59,119 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
                 second_button.set_command_object(value, str);
                 break; ....
 ``` 
+위 2개의 function은 StandardInterface에서 주로 사용하는 기능으로, 39 Line은 기존 Button UI에 Command Object를 할당하는 기능을 오버라이딩해 Button UI의 위치도 설정하는 기능을 추가하였으며 이를 위해 해당 페이지에서 button UI를 몇 개 사용하는지 받는 set_number_of_choice function을 제작하였다. 
 
+그리고 방향형 interface Script(DirectionalInterfaceManager Script)는 아래와 같이 작성하였다.
+```
+29  public override void set_active_false()
+    {
+        base.set_active_false();
+        back_button.gameObject.SetActive(false); // Back Button False (Directional Interface는 따로 BackButton을 Button UI로 사용)
+        Circle.SetActive(false); // Circle Obejct False
+    }
 
+    public override void set_button_event(int index, CommandObject value, string str = "")
+    {
+        if(index!=0) 
+        {
+            if(Circle.activeSelf==false)
+            {
+                Circle.SetActive(true);// 가시성 Object를 True 상태로 변경
+            }
+        }
 
+        switch (index)
+        {
+            case 0:
+                back_button.set_command_object(value, str, false); // BackButton 할당
+                break;
+            case 1:
+                first_button.set_command_object(value, str, false);
+                break;
+            case 2:
+                second_button.set_command_object(value, str, false);
+                break; ...
+```
+Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 작성했는데, set_active_false()함수는 backButtonUI와 Circle Object를 false하는 부분을 추가하였으며, set_button_event()함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 Circle Object를 True하는 부분을 추가하였다. 
+   
+### **2. GameManager를 통한 UI interface 선택 실행(GameManager Script)**
+
+위 UI를 게임을 시작할 때 선택할 수 있어야 하는데 우선 Player가 무슨 UI를 선택했는지 시스템은 기록해야 한다. 이는 게임 전체에 있어서 데이터를 관리하는 GameManager Script내 아래 내용을 통해 해결하였다.
+
+```
+40  private Interface_mode interface_mode;
+
+42  [SerializeField] private GameObject mainScreenCanvas;
+    [SerializeField] private GameObject standardInterfaceCanvas;
+    [SerializeField] private GameObject directionInterfaceCanvas;
+...
+158 public void set_interface_mode(Interface_mode value)
+    {
+        interface_mode = value;
+        mainScreenCanvas.SetActive(false); // Main화면 Off
+
+        switch(interface_mode) // Interface mode에 따른 InterfaceCanvas 상태 설정
+        {
+            case Interface_mode.standard:
+                standardInterfaceCanvas.SetActive(true);
+                directionInterfaceCanvas.SetActive(false);
+                break;
+            case Interface_mode.direction:
+                standardInterfaceCanvas.SetActive(false);
+                directionInterfaceCanvas.SetActive(true);
+                break;
+        }
+    }
+...
+```
+위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode()을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다. 
+
+## 버튼 내 다양한 기능을 어떻게 구현하였는가?
+### **1. Button과 CommandObject (CommandObject Script 및 ButtonUI Script)**
+Game에는 Interface 선택 외에도 페이지 이동, 뒤로가기, 용의자/범행장소/범행도구 선택과 같은 기능을 요하고 있으며, 이 중 일부 버튼의 기능들은 Interface Canvas 내 존재하는 Button에서 사용해야 한다. 그러나 이러한 Interface의 Button을 기능마다 만드는 것은 굉장히 시간이 많이 소모되며 관리도 어렵기 때문에, 한 개의 Button에서 기능을 교체하는 작업이 필요하며 이를 위해 Button에 넣을 기능은 전부 동일한 Script 상속을 통해 만들어야 한다.
+```
+public interface Command // Design Pattern - Command
+{
+    void execute();
+
+    //void de_execute();
+}
+
+public abstract class CommandObject : MonoBehaviour, Command
+{
+    abstract public void execute();
+
+    //abstract public void de_execute();
+}
+```
+Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command를 이용해 제작, 클래스 CommandObject를 정의하여 Button의 기능을 CommandObject를 상속받아 execute 함수를 오버라이딩하는 것으로 구현할 수 있다. 그 중 Interface에 따라 Button의 기능을 교체하는 것은 ButtonCommandObject를 통해 구현했으며 이를 이용해 아래 기능을 구현하였다.  
+   
+* 뒤로가기 기능 (BackSpace_Command Script)   
+* 용의자/범행도구/장소 선택 기능 (Human_Command, Place_Command, Tool_Command Script)   
+* 단순 Page 이동 기능 (ActiveCommand Script) 
+
+그리고 Interface Canvas에 존재하는 다양한 Button들은 아래 Script의 set_command_object() 함수를 통해 CommandObject를 연결할 수 있으며, click_event() 함수를 통해서는 실행조건이 맞는 경우 CommandObject의 execute 기능을 실행하는 역할을 할 수 있다.
+```
+    public void click_event()
+    {
+        //Debug.Log(this.gameObject.name);
+
+        if (command_object!=null && GameManager.gamemanager.get_pause()==false) // 일시정지 시 입력 불가능하게 수정
+        {
+            GameManager.gamemanager.click_play(); // 클릭 소리 재생
+            interface_manager.set_active_false(); // Canvas 내 버튼 오브젝트 비활성화
+            command_object.execute(); // Command Objecct 기능 실행
+        }
+    }
+
+    public void set_command_object(CommandObject value, string str, bool number_marking = true)
+    {
+        command_object = value; // command obejct 할당
+        set_text(str, number_marking); // 버튼 text 설정 (숫자도 보이게 할 것인가?)
+        this.gameObject.SetActive(true); // 버튼 Setactive True
+    }
+```
+
+## 정보 Note를 어떻게 구현했는가?
+### **1.정보Note 구현 및 페이지에 따른 시각화(Information_update Script 및 Information_List Script)**
 
