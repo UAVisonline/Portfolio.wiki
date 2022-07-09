@@ -15,7 +15,7 @@
 
 ## 두 가지 UI를 게임 시스템에서 어떻게 구현하였는가?
    
-### **1. UI 인터페이스를 위한 기본 작업 및 Script 상속 (InterfaceManager Script, DirectionalInterfaceManager Script, StandardInterfaceManager Script)**
+### **1. UI 인터페이스를 위한 기본 작업 및 Script 상속 (InterfaceManager Script 및 이를 상속받은 Script)**
    
 Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어는 게임을 시작할 때 어떤 인터페이스를 사용할 지 선택해 플레이할 수 있다. 이러한 인터페이스는 버튼의 위치가 다를 뿐, 그 외에는 기본적으로 같은 기능을 사용한다. 따라서 두 인터페이스를 구현하는데 도움이 되는 부모 InterfaceManager Script를 작성, 이는 아래와 같은 기능을 가지고 있다.
        
@@ -32,7 +32,6 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
 이를 통해 표준형 interface Script(StandardInterfaceManager Script)를 아래와 같이 작성하였다.
 
 ```
-....
 33  public void set_number_of_choice(int value) // y_pos 설정을 위한 함수 (전체 보기의 갯수를 불러온다)
 
 39  public override void set_button_event(int index, CommandObject value, string str = "") // 오버라이딩
@@ -92,7 +91,7 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
                 second_button.set_command_object(value, str, false);
                 break; ...
 ```
-Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 작성했는데, set_active_false함수는 backButtonUI와 Circle Object를 false하는 부분을 추가하였으며, set_button_event함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 Circle Object를 True하는 부분을 추가하였다. 
+Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 변경했는데, set_active_false함수는 backButtonUI와 Circle Object를 비활성화 하는 부분을 추가했으며, set_button_event함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 만들었던 Circle Object를 활성화 하는 부분을 추가했다. 
 
 ***
    
@@ -126,7 +125,8 @@ Directional Interface Script는 부모 Script의 함수를 오버라이딩해 �
     }
 ...
 ```
-위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다. 
+위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다.   
+<이미지>
 
 ## 버튼 내 다양한 기능을 어떻게 구현하였는가?
 ### **1. Button과 CommandObject (CommandObject Script 및 ButtonUI Script)**
