@@ -206,7 +206,8 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
 ```
 해당 코드에서 computer_information_image는 각 ScriptableObject에 대한 추리 정보를 이미지로 표시할 수 있도록 연결되었으며, 위 set_information_computer 함수를 통해 특정 index 이미지를 변경하는 것이 가능해진다. Information_list Script 내 init_information, zero_match, more_match 함수에서 이를 호출, 갱신된 추리 정보를 시각화한다. 
    
-이러한 방식은 시스템이 계산한 추리 결과만을 반영하고 있으며, 플레이어는 이것만을 이용해서 소거법을 진행하기는 힘들다. 따라서 Information_Update Script 내 플레이어의 정보를 반영할 수 있는 Child_information_Update Script를 List 형태로 참조해주도록한다.   
+이러한 방식은 시스템이 계산한 추리 결과만을 반영하고 있으며, 플레이어는 이것만을 이용해서 소거법을 진행하기는 힘들다. 따라서 Information_Update Script 내 플레이어의 정보를 반영할 수 있는 Child_information_Update Script를 List 형태로 참조해주도록한다.    
+   
 Child_information_Update Script는 Unity EventSystem을 이용해 이미지 클릭이 감지되면 정보를 변경하는 기능을 가지고 있는데 플레이어는 이를 이용해 정보를 자신이 원하는 방향으로 변경하여 소거법을 진행할 수 있다.   
 
 ### **2.각 페이지에 따른 시각화(Information_List Script)** 
