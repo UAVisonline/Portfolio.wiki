@@ -21,9 +21,9 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
        
 * 9개의 Button UI Script 변수
 
-* 위 Button을 전부 SetActiveFalse하는 함수 ( set_active_false() ) 
+* 위 Button을 전부 SetActiveFalse하는 함수 ( set_active_false ) 
 
-* 추리 버튼에 대해 button 상호작용을 꺼버리는 함수 ( set_interactable_false_first_button(), set_interactable_false_eighth_button() )
+* 추리 버튼에 대해 button 상호작용을 꺼버리는 함수 ( set_interactable_false_first_button, set_interactable_false_eighth_button )
 
 * Button UI에 대해 CommandObject 기능을 할당하는 함수 ( set_button_event(int index, CommandObject value, string str="") )
 
@@ -92,7 +92,7 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
                 second_button.set_command_object(value, str, false);
                 break; ...
 ```
-Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 작성했는데, set_active_false()함수는 backButtonUI와 Circle Object를 false하는 부분을 추가하였으며, set_button_event()함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 Circle Object를 True하는 부분을 추가하였다. 
+Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 작성했는데, set_active_false함수는 backButtonUI와 Circle Object를 false하는 부분을 추가하였으며, set_button_event함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 Circle Object를 True하는 부분을 추가하였다. 
    
 ### **2. GameManager를 통한 UI interface 선택 실행(GameManager Script)**
 
@@ -124,7 +124,7 @@ Directional Interface Script는 부모 Script의 함수를 오버라이딩해 �
     }
 ...
 ```
-위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode()을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다. 
+위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다. 
 
 ## 버튼 내 다양한 기능을 어떻게 구현하였는가?
 ### **1. Button과 CommandObject (CommandObject Script 및 ButtonUI Script)**
@@ -150,7 +150,7 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
 * 용의자/범행도구/장소 선택 기능 (Human_Command, Place_Command, Tool_Command Script)   
 * 단순 Page 이동 기능 (ActiveCommand Script) 
 
-그리고 Interface Canvas에 존재하는 다양한 Button들은 아래 Script의 set_command_object() 함수를 통해 CommandObject를 연결할 수 있으며, click_event() 함수를 통해서는 실행조건이 맞는 경우 CommandObject의 execute 기능을 실행하는 역할을 할 수 있다.
+그리고 Interface Canvas에 존재하는 다양한 Button들은 아래 Script의 set_command_object 함수를 통해 CommandObject와 연결할 수 있으며, click_event 함수를 통해서 실행조건이 맞는 경우 CommandObject의 execute 기능을 실행하는 역할을 할 수 있다.
 ```
     public void click_event()
     {
@@ -171,7 +171,67 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
         this.gameObject.SetActive(true); // 버튼 Setactive True
     }
 ```
+<시각 이미지>
 
 ## 정보 Note를 어떻게 구현했는가?
-### **1.정보Note 구현 및 페이지에 따른 시각화(Information_update Script 및 Information_List Script)**
+### **1.정보Note 구현 및 시각화(Information_update Script 및 Information_List Script)**
+정보Note는 플레이어의 이전 추리를 통해 얻은 정보를 저장하고 있으며, 플레이어가 소거법을 통해 정보를 배제하는데 무엇을 배제할 지 시각적으로 큰 도움을 주고 있다. 이는 Information_List Script를 통해 처리하고 있는데, 해당 Script는 아래와 같은 기능을 가지고 있다.   
 
+* 용의자/범행도구/범행장소와 같은 ScriptableObject List 및 각 카테고리에 해당하는 Information_update Script
+* 위 List 내부 ScriptableObject 안에 있는 지역변수에 접근할 수 있는 함수
+* 게임 시작 시 ScriptableObject 내 지역변수를 기본값으로 초기화하는 함수 (init_information)
+* 플레이어의 추리결과에 따른 ScriptableObject 지역변수 auto_cacl을 설정하는 함수 (zero_match, more_match)
+
+위 기능을 통해 시스템은 플레이어의 추리를 ScriptableObject 내 auto_cacl 변수를 설정해주는 것으로 기록해줄수 있다. 또한 이러한 정보 Note를 시각화하는 것은 내부 Information_update Script를 호출하는 것으로 가능한데 해당 Script안에는 다음과 같은 코드가 존재한다.
+```
+20  public void set_information_computer(int index, information value) // Computer가 설정한 정보값을 반영 (Sprite 변경)
+    {
+        computer_informations[index] = value;
+        switch (value)
+        {
+            case information.none:
+                computer_information_image[index].sprite = none;
+                break;
+            case information.wondering:
+                computer_information_image[index].sprite = wondering;
+                break;
+            case information.not_this:
+                computer_information_image[index].sprite = not_this_one;
+                break;
+            case information.this_one:
+                computer_information_image[index].sprite = this_one;
+                break;
+        }
+    }
+```
+해당 코드에서 computer_information_image는 각 ScriptableObject에 대한 추리 정보를 이미지로 표시할 수 있도록 연결되었으며, 위 set_information_computer 함수를 통해 특정 index 이미지를 변경하는 것이 가능해진다. Information_list Script 내 init_information, zero_match, more_match 함수에서 이를 호출, 갱신된 추리 정보를 시각화한다. 
+   
+이러한 방식은 시스템이 계산한 추리 결과만을 반영하고 있으며, 플레이어는 이것만을 이용해서 소거법을 진행하기는 힘들다. 따라서 Information_Update Script 내 플레이어의 정보를 반영할 수 있는 Child_information_Update Script를 List 형태로 참조해주도록한다.   
+Child_information_Update Script는 Unity EventSystem을 이용해 이미지 클릭이 감지되면 정보를 변경하는 기능을 가지고 있는데 플레이어는 이를 이용해 정보를 자신이 원하는 방향으로 변경하여 소거법을 진행할 수 있다.   
+
+### **2.각 페이지에 따른 시각화(Information_List Script)** 
+Game에서는 정보Note에 접근하는 Page외에도 최종추리에 있어서 지금까지 기록한 정보 일부를 플레이어가 볼 수 있도록 제공해주어야 한다. 그러나 이를 위해 새로운 게임오브젝트를 만드는 것은 성능을 더 잡아먹을 뿐더러 정보를 기록하는 관리 부분에서도 훨씬 비효율적이다. 이를 Information_List Script는 아래 함수를 통해 Animator를 호출하는 방식으로 처리하고 있다.
+```
+209 public void set_visualize(bool value) // 정보 Note를 Animator를 이용해 보일지 안보일지 설정
+    {
+        if(animator!=null)
+        {
+            animator.SetBool("Visualize", value);
+        }
+    }
+
+    public void start_animation(string value) // value 이름을 가진 애니메이션을 Animator에서 재생
+    {
+        if(animator!=null)
+        {
+            animator.Play(value, -1, 0.0f);
+        }
+    }
+```
+이 함수는 GameManager Script에도 연결되어 있으며 페이지가 이동될 때 정보Note가 보여야 하는 순간에는 GameManager 내 set_visualize 함수를 새로 Open되는 페이지가 호출하며, 일부 정보만 보여야 하는 순간에는 GameManager 내 information_animation_start 함수를 호출하는 것으로 구현할 수 있다. 그리고 이는 아래 이미지와 같다.
+<시각 이미지> 
+
+## 프로젝트에서 아쉬운 점은 무엇인가?
+
+기본적으로 ButtonCommandObject를 상속받은 Script들은 모두 게임 진행에 있어서 사용이 되며, 이러한 진행은 모두 페이지 이동을 수반하고 있다. 따라서 이전 페이지를 비활성화하고 새 페이지를 활성화하는 기능이 필요한데 이를 off_gameobjects, on_gameobjects라는 GameObject List에 연결해 사용하고 있다.   
+그러나 상속받은 Script들은 이러한 기능을 전부 따로 구현하였는데 이를 위한 Script를 하나 더 생성하고 이를 상속받아 작성했으면 중복된 기능을 매 Script마다 작성하는 일은 생기지 않았을 것이다.
