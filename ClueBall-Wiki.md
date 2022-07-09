@@ -16,7 +16,7 @@
 ## 두 가지 UI를 게임 시스템에서 어떻게 구현하였는가?
    
 ### **1. UI 인터페이스를 위한 기본 작업 및 Script 상속 (InterfaceManager Script, DirectionalInterfaceManager Script, StandardInterfaceManager Script)**
-
+   
 Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어는 게임을 시작할 때 어떤 인터페이스를 사용할 지 선택해 플레이할 수 있다. 이러한 인터페이스는 버튼의 위치가 다를 뿐, 그 외에는 기본적으로 같은 기능을 사용한다. 따라서 두 인터페이스를 구현하는데 도움이 되는 부모 InterfaceManager Script를 작성, 이는 아래와 같은 기능을 가지고 있다.
        
 * 9개의 Button UI Script 변수
@@ -93,9 +93,11 @@ Game에서는 기본형, 방향형 인터페이스가 존재하며 플레이어�
                 break; ...
 ```
 Directional Interface Script는 부모 Script의 함수를 오버라이딩해 자기 자신이 필요하도록 작성했는데, set_active_false함수는 backButtonUI와 Circle Object를 false하는 부분을 추가하였으며, set_button_event함수는 backButtonUI가 아닌 UI를 할당할 때 가시성을 위해 Circle Object를 True하는 부분을 추가하였다. 
+
+***
    
 ### **2. GameManager를 통한 UI interface 선택 실행(GameManager Script)**
-
+   
 위 UI를 게임을 시작할 때 선택할 수 있어야 하는데 우선 Player가 무슨 UI를 선택했는지 시스템은 기록해야 한다. 이는 게임 전체에 있어서 데이터를 관리하는 GameManager Script내 아래 내용을 통해 해결하였다.
 
 ```
@@ -173,7 +175,8 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
 ```
 <시각 이미지>
 
-## 정보 Note를 어떻게 구현했는가?
+## 정보 Note를 어떻게 구현했는가? 
+   
 ### **1.정보Note 구현 및 시각화(Information_update Script 및 Information_List Script)**
 정보Note는 플레이어의 이전 추리를 통해 얻은 정보를 저장하고 있으며, 플레이어가 소거법을 통해 정보를 배제하는데 무엇을 배제할 지 시각적으로 큰 도움을 주고 있다. 이는 Information_List Script를 통해 처리하고 있는데, 해당 Script는 아래와 같은 기능을 가지고 있다.   
 
@@ -209,6 +212,8 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
 이러한 방식은 시스템이 계산한 추리 결과만을 반영하고 있으며, 플레이어는 이것만을 이용해서 소거법을 진행하기는 힘들다. 따라서 Information_Update Script 내 플레이어의 정보를 반영할 수 있는 Child_information_Update Script를 List 형태로 참조해주도록한다.    
    
 Child_information_Update Script는 Unity EventSystem을 이용해 이미지 클릭이 감지되면 정보를 변경하는 기능을 가지고 있는데 플레이어는 이를 이용해 정보를 자신이 원하는 방향으로 변경하여 소거법을 진행할 수 있다.   
+
+***
 
 ### **2.각 페이지에 따른 시각화(Information_List Script)** 
 Game에서는 정보Note에 접근하는 Page외에도 최종추리에 있어서 지금까지 기록한 정보 일부를 플레이어가 볼 수 있도록 제공해주어야 한다. 그러나 이를 위해 새로운 게임오브젝트를 만드는 것은 성능을 더 잡아먹을 뿐더러 정보를 기록하는 관리 부분에서도 훨씬 비효율적이다. 이를 Information_List Script는 아래 함수를 통해 Animator를 호출하는 방식으로 처리하고 있다.
