@@ -238,7 +238,8 @@ Game에서는 정보Note에 접근하는 Page외에도 최종추리에 있어서
         }
     }
 ```
-이 함수는 GameManager Script에도 연결되어 있으며 페이지가 이동될 때 정보Note가 보여야 하는 순간에는 GameManager 내 set_visualize 함수를 새로 Open되는 페이지가 호출하며, 일부 정보만 보여야 하는 순간에는 GameManager 내 information_animation_start 함수를 호출하는 것으로 구현할 수 있다. 이를 통해 아래와 같이 페이지 위치에 따라 정보 Note의 특정 부분을 출력하는 것이 가능하다.
+이 함수는 GameManager Script에도 연결되어 있으며 페이지가 이동될 때 정보Note가 보여야 하는 순간에는 GameManager 내 set_visualize 함수를 새로 Open되는 페이지가 호출하며, 일부 정보만 보여야 하는 순간에는 GameManager 내 information_animation_start 함수를 호출하는 것으로 구현할 수 있다.    
+이를 통해 아래와 같이 페이지 위치에 따라 정보 Note의 특정 부분을 출력하는 것이 가능하다.
 
 ![InformationNoteImage2](https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/InformationNoteExample2.PNG)
 
