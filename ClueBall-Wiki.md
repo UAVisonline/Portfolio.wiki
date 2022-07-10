@@ -1,3 +1,5 @@
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/GameExample.PNG" width="1200px" height="600px" alt="BGM Game"></img>
+
 # 보드게임 'Clue'와 '숫자야구'를 결합한 게임을 제작, 이를 2가지 UI로 플레이해 선호도를 조사하는 HCI 프로젝트
 
 해당 게임은 'Clue'와 '숫자야구'를 결합한 디자인으로, 플레이어는 일정 기회만큼 추리를 진행해 용의자, 범행도구, 범행장소에 대한 정보를 얻는다. 이러한 정보를 얻는 과정은 숫자야구 식으로 진행되며, 기회가 전부 소진되거나 정보가 충분하다고 판단하면 최종추리를 진행해 정답을 맞출 수 있다. 또한 얻었던 정보를 기록할 수 있는 정보 Note가 제공되어 플레이어는 이를 이용해 이전 정보를 프로그램 내에서 기록할 수 있다. 플레이어는 여기서 2가지 UI를 이용해 게임을 플레이 가능하다.
@@ -126,7 +128,7 @@ Directional Interface Script는 부모 Script의 함수를 오버라이딩해 �
 ...
 ```
 위 내용 40 Line에서 어떤 Interface를 선택했는지 저장하며, 42~44 Line에서 해당 Interface Object 및 메인화면 Object를 연결한다. 그 뒤 Interface mode를 선택하는 버튼을 누르면 해당 버튼에서 위 set_interface_mode을 호출한다. 해당 함수에서는 Main화면을 종료하고 interface 종류에 맞는 Canvas를 ActiveTrue하여 실제 게임에 있어서 해당 Interface를 사용할 수 있게 해준다.   
-<이미지>
+![InterfaceImage](https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/InterfaceExampleImage.PNG)
 
 ## 버튼 내 다양한 기능을 어떻게 구현하였는가?
 ### **1. Button과 CommandObject (CommandObject Script 및 ButtonUI Script)**
@@ -173,7 +175,7 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
         this.gameObject.SetActive(true); // 버튼 Setactive True
     }
 ```
-<시각 이미지>
+![ButtonImage](https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/ButtonExampleImage.PNG)
 
 ## 정보 Note를 어떻게 구현했는가? 
    
@@ -213,6 +215,8 @@ Button에 넣어서 사용할 기능을 위 Script의 Design Pattern - Command�
    
 Child_information_Update Script는 Unity EventSystem을 이용해 이미지 클릭이 감지되면 정보를 변경하는 기능을 가지고 있는데 플레이어는 이를 이용해 정보를 자신이 원하는 방향으로 변경하여 소거법을 진행할 수 있다.   
 
+![InformationNoteImage1](https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/InformationNoteExample1.PNG)
+
 ***
 
 ### **2.각 페이지에 따른 시각화(Information_List Script)** 
@@ -234,10 +238,12 @@ Game에서는 정보Note에 접근하는 Page외에도 최종추리에 있어서
         }
     }
 ```
-이 함수는 GameManager Script에도 연결되어 있으며 페이지가 이동될 때 정보Note가 보여야 하는 순간에는 GameManager 내 set_visualize 함수를 새로 Open되는 페이지가 호출하며, 일부 정보만 보여야 하는 순간에는 GameManager 내 information_animation_start 함수를 호출하는 것으로 구현할 수 있다. 그리고 이는 아래 이미지와 같다.
-<시각 이미지> 
+이 함수는 GameManager Script에도 연결되어 있으며 페이지가 이동될 때 정보Note가 보여야 하는 순간에는 GameManager 내 set_visualize 함수를 새로 Open되는 페이지가 호출하며, 일부 정보만 보여야 하는 순간에는 GameManager 내 information_animation_start 함수를 호출하는 것으로 구현할 수 있다. 이를 통해 아래와 같이 페이지 위치에 따라 정보 Note의 특정 부분을 출력하는 것이 가능하다.
 
-## 프로젝트에서 아쉬운 점은 무엇인가?
+![InformationNoteImage2](https://github.com/UAVisonline/Portfolio/blob/master/img/ClueBallGame/InformationNoteExample2.PNG)
+
+## 프로젝트에서 아쉬웠던 점은 무엇인가?
 
 기본적으로 ButtonCommandObject를 상속받은 Script들은 모두 게임 진행에 있어서 사용이 되며, 이러한 진행은 모두 페이지 이동을 수반하고 있다. 따라서 이전 페이지를 비활성화하고 새 페이지를 활성화하는 기능이 필요한데 이를 off_gameobjects, on_gameobjects라는 GameObject List에 연결해 사용하고 있다.   
+   
 그러나 상속받은 Script들은 이러한 기능을 전부 따로 구현하였는데 이를 위한 Script를 하나 더 생성하고 이를 상속받아 작성했으면 중복된 기능을 매 Script마다 작성하는 일은 생기지 않았을 것이다.
