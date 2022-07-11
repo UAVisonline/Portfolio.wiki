@@ -6,7 +6,7 @@
 
 해당 프로젝트는 2022년 4월 HCI를 수강하면서 주제를 직접 선정하는 프로젝트를 진행할 때, 'UI간 선호도'라는 주제를 선정하고 이를 조사하기 위해 진행, 완료한 게임 프로젝트이다.  
 
-해당 프로젝트를 진행하면서 그래픽 요소에 대해 아래와 같은 UnityAsset을 활용했다.
+해당 프로젝트를 진행하면서 그래픽 요소에 대해 아래와 같은 UnityAsset을 활용했으며, 유저 스터디를 위해 단톡방에 배포를 진행하였다.
  * Bags & boxes icons, Character avatar icons windows, fairytale icons megapack windows
  * fantasy icons megapack, modern tools icons, monsters avatar icons windows
  * fantasy gui, GUI PRO Kit - Sci Fi
