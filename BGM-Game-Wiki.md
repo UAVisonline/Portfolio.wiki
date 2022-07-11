@@ -86,7 +86,7 @@ Main_Menu_Button Script에서는 function 2개(training mode, arcade mode 진입
 
 이러한 상호작용을 이용해 플레이어는 Game을 진행하는 것이 가능하며, 이를 그래프로 표현하면 아래와 같은 이미지로 나타낼 수 있다.
 
-<이미지 란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/BGMGame/GameInteractionImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 
 
