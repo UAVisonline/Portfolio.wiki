@@ -29,13 +29,14 @@
 
 이를 통해 단어장과 관련된 Script들은 VocaMaster와 상호작용 하는 것으로 사용자가 저장한 단어를 불러오거나 새로운 단어를 입력, 기존 단어를 삭제하는 것이 가능하며 이를 그림으로 표현하면 아래와 같이 나타낼 수 있다.
      
-<이미지 란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/VocaApplication/VocaMasterInteractionImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
+
 ***
 
 ### **2.Test 구현 및 절차적 문제 선정(TestMaster Script)**
 프로그램은 사용자가 입력한 단어가 20개 이상일 때, 테스트를 통해 단어암기를 도모할 수 있다. 이 때 테스트에 낼 단어를 사용자에게 있어서 도움이 되는 방향으로 선정하고자 했으며 이를 위해 간단한 선택 알고리즘을 TestMaster Script에 적용, 이는 init_test 함수 형태로 아래와 같이 구현되어 있다. 
 
-<이미지 란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/VocaApplication/TestReadyImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 이렇게 생성된 Test 문제를 전부 풀면, TestMaster Script에서 아래 reflect_test function이 실행된다. 
 ```
@@ -106,7 +107,7 @@
 * enter_btn 함수를 상점에 진입하는 Button 기능에 집어넣어 상점 material을 플레이어 material로 변환하도록 한다.
 * 구매 및 장착 버튼을 이용해 현재 장착한 Color의 index를 변경, 그 후 Shop_shader와 applied_shader 함수를 통해 플레이어, 상점 material 색상을 변경한다.
 * ShopColorPalate Script를 통해 상점 내 스킨 UI가 존재하며 이를 클릭하는 것으로 ShopManager의 shop_shader를 실행, 상점 material 색상을 변경할 수 있다.
-<이미지 란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/VocaApplication/materialImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ## 프로젝트에서 아쉬었던 점은 무엇인가?
 
