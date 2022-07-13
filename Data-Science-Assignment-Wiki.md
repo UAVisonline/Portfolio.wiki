@@ -97,3 +97,33 @@ child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하�
 
 ***
 # DBSCAN Algorithm
+프로그램은 인자로 input file과 Cluster 갯수, Radius, Minimum point를 순서대로 받는다. 그리고 Input file에 있는 데이터를 Radius, Minimum point를 이용해 DBSCAN Clustering을 진행, Cluster 갯수만큼 나누어 output file에 출력하는 작업을 진행한다.    
+     
+프로젝트에 있어서 input file은 아래와 같은 형태로 주어지며, output은 Cluster 갯수만큼 작성하며 그 내용은 Cluster에 따라 나눈 object id를 표시한다. 
+```
+object_id  x_position   y_position
+   0	   84.768997	33.368999
+   1	   569.791016	55.458
+   2	   657.622986	47.035
+   3	   217.057007	362.065002
+```
+
+### 1. main 함수 및 matrix 생성
+우선 input file에 object data를 집어 넣을 수 있는 2차원 matrix를 생성해야 한다. 이를 위해 우선 input file을 읽어 각 object를 프로그램 메모리에 기록하며, 이 때 최소 x, 최대 x, 최소 y, 최대 y도 같이 프로그램에 기록한다. (Line 245-298)
+
+그 뒤 matrix를 생성해야 하는데, 그 격자를 matrix 2차원 배열에 집어넣는 방식으로 할 것이다. 해당 격자는 matrix_element 클래스 객체로 나타나며 각각 left(min_x), right(max_x), down(min_y), up(max_y) 지점을 가진다. 또한 이 안에 존재하는 point를 담을 수 있는 배열 points 및 point의 숫자, count 변수도 객체에 선언한다. (Line 67-89)    
+     
+우선 가로로 격자를 넣을 때 얼마나 넣을 지 구하기 위해 위에서 구한 최대 x에서 최소 x를 뺀 뒤 radius로 나누도록 한다.(세로는 이를 y로 계산하도록 한다.) 그리고 2중 반복문을 이용해 격자 객체를 생성, 이를 matrix 배열에 넣어주며 결론적으로 아래와 같은 그림처럼 matrix는 나타나게 된다. (Line 307-329) 
+
+<이미지란>
+ 
+### 2. data 배치작업 및 db_scan 진행 (insert_pts_matrix, db_scan_core_point, db_scan_check_point)
+point를 격자에 넣어줄 때, 2차원 배열 matrix에서 격자를 넣어줄 때 사용한 비율로 x, y 값을 보정하는 작업이 필요하다. 이를 위해 각 point에 접근, point 내 x,y에 대해 최소 x,y를 빼준 뒤 radius로 나눠서 보정한 값을 구한다. 그리고 이를 이용해 matrix 내 격자에 해당 point를 집어넣어주도록 한다. (Line 91-109)     
+     
+그 뒤 db_scan을 진행해야 하는데 우선 db_scan_core_point 함수를 이용해 core point를 찾도록 한다. 해당 함수는 우선 point에 접근, 해당 point의 cluster가 할당되지 않았으면서 outlier인 경우이면 주변 point 탐색을 진행한다. 이러한 탐색은 해당 point가 존재하는 격자 및 주변 8방향 격자 내 point를 조사하여 거리를 구하는 방식으로 진행되며, 그 거리가 radius 이하인 point가 minimum point 숫자 이상인 경우 core point로 지정한다. 그리고 자기 자신 및 주변 point의 cluster를 cluster number로 지정해준다. (Line 129-163)    
+     
+위 core point 주변 point를 저장한 배열 cluster_pt_area에 대해 db_scan_check_point를 진행한다. db_scan_check_point도 core point 탐색과 같이 8방향 및 자신의 격자 내 point를 조사해 조건을 만족하는 point를 찾아 minimum point를 넘는지 확인하도록 한다. 그런 경우이면 이 놈도 core point가 되지만 cluster는 이미 할당되어 있으므로, 자기 주변 point 중 cluster가 할당되지 않은 point를 찾아 cluster 할당, cluster_pt_area에 집어 넣어주도록 한다. (Line 180-226)     
+     
+그 뒤 db_scan_core_point는 cluster_pt_area의 다음 point를 찾아 db_scan_check_point를 진행, 이를 cluster_pt_area 내 모든 point에 대해 시행한다. 그리고 모든 point를 순회했으면 output file을 생성해 cluster에 속한 object_id를 file에 기록해준다. 이러한 과정을 목표로 하는 cluster 숫자를 충족할 때 까지 반복한다. (Line 166-176)    
+    
+<이미지란>
