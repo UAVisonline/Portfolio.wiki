@@ -44,11 +44,29 @@ scan function에서 인자로 받은 itemset들의 크기가 2 이상이면 연�
 이렇게 구한 confiednce가 목표치를 만족하면 save_association 함수를 이용해 output file에 저장한다.      
      
 탐색을 마친 tuple에 대해서는 right item 하나를 꺼내 left item에 집어넣는 방식으로 새로운 tuple을 생성, 이를 다시 tuple_list에 집어 넣는다. 이 때 tuple은 내부 index를 이용해 중복된 형태의 tuple을 만들지 않게 된다. 해당 작업과 위 작업을 반복해 더 이상 tuple_list에 꺼낼 수 있는 tuple이 존재하지 않는 경우 get_association_support 함수를 종료하도록 한다.    
+    
 <이미지 란>
+
 ***
 # Decision Tree Algorithm 구현
+해당 프로젝트는 복수의 Attribute 값 및 Class 값을 가지는 element data set을 학습해, Class값이 없는 새로운 element들에 대해 Class를 구분하는 작업을 시행하는 Decision Tree Algorithm을 만드는 것을 목표로 하였다.    
 
+프로젝트에 있어서 Input은 2개 주어졌으며 이는 Train data, 실제 계산할 element가 존재하는 Test data로 나누어 진다.
+```
+attribute1    attribute2 ...... attributeN Class(Test data에는 Class 항목이 존재하지 않음)
 
+attr1valueA   attr2valueA   ... attrNvalueC  class A
+attr1valueB   attr2valueA   ... attrNvalueA  class B
+........
+```
+
+이에 대해 Output은 Test Data에 대해 Class 항목을 추가한 형태로 저장된다.
+
+### 1.main 함수
+
+### 2.Tree Making
+
+### 3.Information Gain 구하기
 
 
 ***
