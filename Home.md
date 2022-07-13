@@ -12,6 +12,6 @@
 
 # Data Analysis Project
 
-### 교내 데이터 사이언스 과목 프로젝트
+### [교내 데이터 사이언스 과목 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Data-Science-Assignment-Wiki)
 
 
