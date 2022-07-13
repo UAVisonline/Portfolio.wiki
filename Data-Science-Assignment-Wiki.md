@@ -48,7 +48,7 @@ scan function에서 인자로 받은 itemset들의 크기가 2 이상이면 연�
 <이미지 란>
 
 ***
-# Decision Tree Algorithm 구현
+# Decision Tree Algorithm 구현 (dt.py)
 해당 프로젝트는 복수의 Attribute 값 및 Class 값을 가지는 element data set을 학습해, Class값이 없는 새로운 element들에 대해 Class를 구분하는 작업을 시행하는 Decision Tree Algorithm을 만드는 것을 목표로 하였다.    
 
 프로젝트에 있어서 Input은 2개 주어졌으며 이는 Train data, 실제 계산할 element가 존재하는 Test data로 나누어 진다.
@@ -70,6 +70,8 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
 그 뒤 attribute의 종류가 기록된 attribute_list의 크기를 이용해 tree의 root node를 생성하며 여기에 train_data의 index 값들인 train_data_number를 멤버변수 elements에 집어넣어 준다.      
      
 그 뒤 make_tree 함수를 통해 root node를 아래로 확장하며, 이렇게 만들어진 Tree에 대해 test data의 element를 집어넣는 것으로 Class 값을 생성한다. 그 후 output file에 대해 결과값을 작성, 이를 모든 element에 대해 반복한 뒤 프로그램을 종료한다. (Line 329-368)
+
+<이미지란>
 
 ### 2.Tree Making & Information Gain 도출(make_tree function)
 우선 make_tree function은 node 객체를 인자로 받으며, 해당 객체에는 node에 속한 train data들에 index가 존재한다. 우선 index를 이용해 각 element들에 Class 값을 확인, 그 후 node 객체에 있는 upward_attribute 배열 값을 확인한다.    
