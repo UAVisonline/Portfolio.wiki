@@ -24,15 +24,15 @@
 ```
 
 ### 1.main 함수
-프로그램은 (숫자),(input name),(output name) 순서로 3개의 인자를 받는다. 이 때 main함수에서는 첫번째 인자를 support, confidence 기준치로 삼으며 그 후 input file을 읽어 transaction Itemset을 transactions 전역변수에 집어넣는다. 이 때 지역변수 items를 선언해 새로운 Item을 집어넣을 때마다 해당 item을 items 변수에도 넣어주어 전체 Itemset의 어떤 item 종류가 있는지 표기하도록 한다. (Line 326~348)     
+프로그램은 (숫자),(input name),(output name) 순서로 3개의 인자를 받는다. 이 때 main함수에서는 첫번째 인자를 support, confidence 기준치로 삼으며 그 후 input file을 읽어 transaction Itemset을 transactions 전역변수에 집어넣는다. 이 때 지역변수 items를 선언해 새로운 Item을 집어넣을 때마다 해당 item을 items 변수에도 넣어주어 전체 Itemset의 어떤 item 종류가 있는지 표기하도록 한다. (Line 326-348)     
      
-그 뒤 items 변수를 이용해 itemset_sup class 객체를 만든다. 이렇게 생성되는 Itemset 객체는 크기가 1인 itemset에 대한 support를 구할 수 있으며 이를 이용, Scan function을 통해 support를 계산하도록 한다. (Line 350~361)
+그 뒤 items 변수를 이용해 itemset_sup class 객체를 만든다. 이렇게 생성되는 Itemset 객체는 크기가 1인 itemset에 대한 support를 구할 수 있으며 이를 이용, Scan function을 통해 support를 계산하도록 한다. (Line 350-361)
 
 ### 2.support 구하기 
-scan function은 Support를 구해야 하는 itemset 모음과 해당 Scan function이 몇번째로 실행된지 표시하는 iteration 인자를 갖는다. 우선 itemset 모음에서 하나씩 itemset을 뽑아 전체 transaction과 비교를 진행, support 기준치를 만족하면 satisfied_itemset에 이를 넣고 그렇지 않은 경우 unsatisfied_itemset에 집어 넣는다. 이 때 구한 support를 기록하기 위해 기존 객체를 새로운 itemset 객체로 만들어서 집어넣는다. (Line 141~152)     
+scan function은 Support를 구해야 하는 itemset 모음과 해당 Scan function이 몇번째로 실행된지 표시하는 iteration 인자를 갖는다. 우선 itemset 모음에서 하나씩 itemset을 뽑아 전체 transaction과 비교를 진행, support 기준치를 만족하면 satisfied_itemset에 이를 넣고 그렇지 않은 경우 unsatisfied_itemset에 집어 넣는다. 이 때 구한 support를 기록하기 위해 기존 객체를 새로운 itemset 객체로 만들어서 집어넣는다. (Line 141-152)     
      
 그 뒤 satisfied, unsatisfied인 itemset 배열을 get_next_itemset function에 인자로 넣어주어 다음 크기 itemset 모음을 구한다. 여기서 satisfied itemset을 순회하는 두 변수를 선언, 이를 이용해 O(N^2) 속도로 새로운 itemset을 만든다.    
- 이렇게 만든 itemset이 unsatisfied itemset 중 하나라도 가지고 있으면 support를 만족할 수 없으므로(Frequent Pattern의 부분집합은 전부 Frequent pattern으로 이루어지기 때문) 제외하도록 한다. 이렇게 구한 itemset은 new_itemset에 집어넣고 탐색이 종료되면 반환한다. (Line 168~215)    
+ 이렇게 만든 itemset이 unsatisfied itemset 중 하나라도 가지고 있으면 support를 만족할 수 없으므로(Frequent Pattern의 부분집합은 전부 Frequent pattern으로 이루어지기 때문) 제외하도록 한다. 이렇게 구한 itemset은 new_itemset에 집어넣고 탐색이 종료되면 반환한다. (Line 168-215)    
     
 scan function은 반환한 itemset을 인자로 받아 다시 scan function을 진행하여 support를 구한다. 이러한 재귀실행은 satisfied itemset이 2개 이상인 경우에 대해 계속 반복하며 그렇지 않은 경우 프로그램을 종료하게 된다.
 
@@ -63,11 +63,29 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
 이에 대해 Output은 Test Data에 대해 Class 항목을 추가한 형태로 저장된다.
 
 ### 1.main 함수
+우선 main 함수는 train data의 첫번째 줄을 읽어 해당 프로그램에서 사용할 attribute name과 Class name을 기록한다. 그 뒤 나머지 줄을 차례대로 읽으면서 element들이 어떤 attribute와 class 값을 가졌는지 elem(element 클래스)객체를 생성, 이를 train_data 배열에 집어넣는다.    
+또한 해당 작업을 실행하면서 각 attribute와 Class value에는 어느 값들이 있는지 attribute_list 2차원 배열 및 attribute_label 배열에 중복 값을 제외하고 넣어주면서 이를 기록한다. (Line 290-325)    
+     
+그 뒤 attribute의 종류가 기록된 attribute_list의 크기를 이용해 tree의 root node를 생성하며 여기에 train_data의 index 값들인 train_data_number를 멤버변수 elements에 집어넣어 준다.      
+그 뒤 make_tree 함수를 통해 root node를 아래로 확장하며, 이렇게 만들어진 Tree에 대해 test data의 element를 집어넣는 것으로 Class 값을 생성한다. 그 후 output file에 대해 결과값을 작성, 이를 모든 element에 대해 반복한 뒤 프로그램을 종료한다. (Line 329-368)
 
-### 2.Tree Making
-
-### 3.Information Gain 구하기
-
+### 2.Tree Making & Information Gain 도출(make_tree function)
+우선 make_tree function은 node 객체를 인자로 받으며, 해당 객체에는 node에 속한 train data들에 index가 존재한다. 우선 index를 이용해 각 element들에 Class 값을 확인, 그 후 node 객체에 있는 upward_attribute 배열 값을 확인한다.    
+여기에 대해 Class 값이 모두 같거나, upward_attribute 값이 모두 True이면 해당 node는 Tree에서 자식을 갖지 못하는 leaf node로 인식, node의 class 값을 부여해주도록 한다. 이 값은 위 test data의 특정 element가 해당 node에 도달하는 경우 가지게 될 class 값이 된다.     
+만약 바로 위에서 언급한 두 경우 모두 아닐경우에는 해당 node는 branch node가 되며 child node를 아래와 같이 만들게 된다. (Line 106-150) (upward_attribute가 무엇인지는 보다 아래에서 설명한다.)     
+      
+child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하여 child를 만들 수 있는지가 중요하게 여겨진다.     
+이를 위해 기존 parent node 내 element의 class value가 어떻게 분포하는지, child node를 만들었을 때 각 node들의 element class value는 어떻게 분포하는지 조사하여 최적의 child node를 만들어야 한다. 이를 위해 parent node의 entropy와 child node의 entropy합을 뺀 Information Gain을 구하고, 모든 child node 경우의 수에 대해 가장 큰 Information Gain을 얻는다. 그리고 이를 통해 Decision Tree는 최적의 child node를 찾을 수 있게 된다.     
+<Information Gain 이미지란>
+      
+이를 위해 우선 parent node에 대한 entropy를 구해야하므로 배열 numerator에 내부 element들의 class 분포를 기록, 이를 인자로 준 information_gain 함수를 통해 entropy를 구한다. (Line 152-164)    
+그 후 attribute_list와 upward_attribute를 이용해 child node를 만들 수 있는 attribute를 선정, 해당 attribute의 종류만큼 element를 배분할 수 있는 coefficient 2차원 배열을 만들고, 그 안에는 현재 element들이 가질 수 있는 class 종류만큼 0 값을 집어 넣는다. 그 뒤 element에서 해당 attribute의 값에 따라 coefficient 배열에서 이동하게 될 위치 및 class value의 위치를 구해 child node에 대한 class 분배 상태를 구한다. (Line 170-190)     
+그리고 이를 이용해 해당 attribute에 대한 child node entropy를 도출, 모든 attribute 경우의 수에 대한 information gain을 구해 최적의 attribute기준을 도출한다. (Line 192-201)     
+     
+그리고 이렇게 구한 attribute로 child node를 생성 및 element를 분배, make_tree function으로 각 child node에 대한 child node를 만들어서 전체 Decision tree를 만든다. (Line 204-245)     
+> 여기서 사용한 attribute의 index를 이용, child node의 upward_attribute에 해당 값을 True로 만들어 주는데 이는 child의 parent가 해당 attribute를 이용해서 이미 나눠졌다는 것을 표시하고 있다. 따라서 node의 upward_attribute 값이 모두 true이면 더 이상 나눠질 수 없다는 것을 의미, 다수결을 통해 node의 class value를 구해준다.
+       
+<이미지란>
 
 ***
 # DBSCAN Algorithm
