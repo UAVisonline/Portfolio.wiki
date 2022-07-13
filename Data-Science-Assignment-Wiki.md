@@ -73,8 +73,8 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
 
 ### 2.Tree Making & Information Gain 도출(make_tree function)
 우선 make_tree function은 node 객체를 인자로 받으며, 해당 객체에는 node에 속한 train data들에 index가 존재한다. 우선 index를 이용해 각 element들에 Class 값을 확인, 그 후 node 객체에 있는 upward_attribute 배열 값을 확인한다.    
-여기에 대해 Class 값이 모두 같거나, upward_attribute 값이 모두 True이면 해당 node는 Tree에서 자식을 갖지 못하는 leaf node로 인식, node의 class 값을 부여해주도록 한다. 이 값은 위 test data의 특정 element가 해당 node에 도달하는 경우 가지게 될 class 값이 된다.     
-만약 바로 위에서 언급한 두 경우 모두 아닐경우에는 해당 node는 branch node가 되며 child node를 아래와 같이 만들게 된다. (Line 106-150)     
+여기에 대해 Class 값이 모두 같거나, upward_attribute 값이 모두 True이면 해당 node는 Tree에서 자식을 갖지 못하는 leaf node로 인식, node의 class 값을 부여해주도록 한다.      
+이 값은 위 test data의 특정 element가 해당 node에 도달하는 경우 가지게 될 class 값이 된다. 만약 바로 위에서 언급한 두 경우 모두 아닐경우에는 해당 node는 branch node가 되며 child node를 아래와 같이 만들게 된다. (Line 106-150)     
 (upward_attribute가 무엇인지는 보다 아래에서 설명한다.)     
       
 child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하여 child를 만들 수 있는지가 중요하게 여겨진다.     
