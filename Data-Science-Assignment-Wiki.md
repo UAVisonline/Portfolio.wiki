@@ -39,8 +39,8 @@ scan function은 반환한 itemset을 인자로 받아 다시 scan function을 �
 ### 3.confidence 구하기 및 결과 출력
 scan function에서 인자로 받은 itemset들의 크기가 2 이상이면 연관관계를 만들 수 있으며, support 조건을 만족해야 confidence도 구하기로 했으므로 satisfied_itemset에 대해서 association을 구하는 함수, get_association_support을 실행한다. (Line 155)    
      
-우선 인자로 받은 itemset 객체 모음에 접근, 객체 하나를 꺼내 item 중 하나를 left, 나머지를 right에 놓은 tuple형태로 만들어서 tuple_list에 집어넣는다. 
-이렇게 만든 tuple_list는 반복문을 이용, left item을 가지는 Transaction을 전체 transaction에 찾아 기록(A)하며 이들 중 right item을 가진 transaction 숫자(B)를 기록해 confidence(B/A)를 구한다. 
+우선 인자로 받은 itemset 객체 모음에 접근, 객체 하나를 꺼내 item 중 하나를 left, 나머지를 right에 놓은 tuple형태로 만들어서 tuple_list에 집어넣는다.    
+이렇게 만든 tuple_list는 반복문을 이용, left item을 가지는 Transaction을 전체 transaction에 찾아 기록(A)하며 이들 중 right item을 가진 transaction 숫자(B)를 기록해 confidence(B/A)를 구한다.    
 이렇게 구한 confiednce가 목표치를 만족하면 save_association 함수를 이용해 output file에 저장한다.      
      
 탐색을 마친 tuple에 대해서는 right item 하나를 꺼내 left item에 집어넣는 방식으로 새로운 tuple을 생성, 이를 다시 tuple_list에 집어 넣는다. 이 때 tuple은 내부 index를 이용해 중복된 형태의 tuple을 만들지 않게 된다. 해당 작업과 위 작업을 반복해 더 이상 tuple_list에 꺼낼 수 있는 tuple이 존재하지 않는 경우 get_association_support 함수를 종료하도록 한다.    
@@ -64,22 +64,28 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
 
 ### 1.main 함수
 우선 main 함수는 train data의 첫번째 줄을 읽어 해당 프로그램에서 사용할 attribute name과 Class name을 기록한다. 그 뒤 나머지 줄을 차례대로 읽으면서 element들이 어떤 attribute와 class 값을 가졌는지 elem(element 클래스)객체를 생성, 이를 train_data 배열에 집어넣는다.    
+    
 또한 해당 작업을 실행하면서 각 attribute와 Class value에는 어느 값들이 있는지 attribute_list 2차원 배열 및 attribute_label 배열에 중복 값을 제외하고 넣어주면서 이를 기록한다. (Line 290-325)    
      
 그 뒤 attribute의 종류가 기록된 attribute_list의 크기를 이용해 tree의 root node를 생성하며 여기에 train_data의 index 값들인 train_data_number를 멤버변수 elements에 집어넣어 준다.      
+     
 그 뒤 make_tree 함수를 통해 root node를 아래로 확장하며, 이렇게 만들어진 Tree에 대해 test data의 element를 집어넣는 것으로 Class 값을 생성한다. 그 후 output file에 대해 결과값을 작성, 이를 모든 element에 대해 반복한 뒤 프로그램을 종료한다. (Line 329-368)
 
 ### 2.Tree Making & Information Gain 도출(make_tree function)
 우선 make_tree function은 node 객체를 인자로 받으며, 해당 객체에는 node에 속한 train data들에 index가 존재한다. 우선 index를 이용해 각 element들에 Class 값을 확인, 그 후 node 객체에 있는 upward_attribute 배열 값을 확인한다.    
 여기에 대해 Class 값이 모두 같거나, upward_attribute 값이 모두 True이면 해당 node는 Tree에서 자식을 갖지 못하는 leaf node로 인식, node의 class 값을 부여해주도록 한다. 이 값은 위 test data의 특정 element가 해당 node에 도달하는 경우 가지게 될 class 값이 된다.     
-만약 바로 위에서 언급한 두 경우 모두 아닐경우에는 해당 node는 branch node가 되며 child node를 아래와 같이 만들게 된다. (Line 106-150) (upward_attribute가 무엇인지는 보다 아래에서 설명한다.)     
+만약 바로 위에서 언급한 두 경우 모두 아닐경우에는 해당 node는 branch node가 되며 child node를 아래와 같이 만들게 된다. (Line 106-150)     
+(upward_attribute가 무엇인지는 보다 아래에서 설명한다.)     
       
 child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하여 child를 만들 수 있는지가 중요하게 여겨진다.     
-이를 위해 기존 parent node 내 element의 class value가 어떻게 분포하는지, child node를 만들었을 때 각 node들의 element class value는 어떻게 분포하는지 조사하여 최적의 child node를 만들어야 한다. 이를 위해 parent node의 entropy와 child node의 entropy합을 뺀 Information Gain을 구하고, 모든 child node 경우의 수에 대해 가장 큰 Information Gain을 얻는다. 그리고 이를 통해 Decision Tree는 최적의 child node를 찾을 수 있게 된다.     
+이를 위해 기존 parent node 내 element의 class value가 어떻게 분포하는지, child node를 만들었을 때 각 node들의 element class value는 어떻게 분포하는지 조사하여 최적의 child node를 만들어야 한다.     
+이를 위해 parent node의 entropy와 child node의 entropy합을 뺀 Information Gain을 구하고, 모든 child node 경우의 수에 대해 가장 큰 Information Gain을 얻는다. 그리고 이를 통해 Decision Tree는 최적의 child node를 찾을 수 있게 된다.     
 <Information Gain 이미지란>
       
-이를 위해 우선 parent node에 대한 entropy를 구해야하므로 배열 numerator에 내부 element들의 class 분포를 기록, 이를 인자로 준 information_gain 함수를 통해 entropy를 구한다. (Line 152-164)    
+이를 위해 우선 parent node에 대한 entropy를 구해야하므로 배열 numerator에 내부 element들의 class 분포를 기록, 이를 인자로 준 information_gain 함수를 통해 entropy를 구한다. (Line 152-164)     
+     
 그 후 attribute_list와 upward_attribute를 이용해 child node를 만들 수 있는 attribute를 선정, 해당 attribute의 종류만큼 element를 배분할 수 있는 coefficient 2차원 배열을 만들고, 그 안에는 현재 element들이 가질 수 있는 class 종류만큼 0 값을 집어 넣는다. 그 뒤 element에서 해당 attribute의 값에 따라 coefficient 배열에서 이동하게 될 위치 및 class value의 위치를 구해 child node에 대한 class 분배 상태를 구한다. (Line 170-190)     
+     
 그리고 이를 이용해 해당 attribute에 대한 child node entropy를 도출, 모든 attribute 경우의 수에 대한 information gain을 구해 최적의 attribute기준을 도출한다. (Line 192-201)     
      
 그리고 이렇게 구한 attribute로 child node를 생성 및 element를 분배, make_tree function으로 각 child node에 대한 child node를 만들어서 전체 Decision tree를 만든다. (Line 204-245)     
