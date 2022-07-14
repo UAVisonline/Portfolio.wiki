@@ -36,6 +36,8 @@ scan function은 Support를 구해야 하는 itemset 모음과 해당 Scan funct
     
 scan function은 반환한 itemset을 인자로 받아 다시 scan function을 진행하여 support를 구한다. 이러한 재귀실행은 satisfied itemset이 2개 이상인 경우에 대해 계속 반복하며 그렇지 않은 경우 프로그램을 종료하게 된다.
 
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/SupportImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
+
 ### 3.confidence 구하기 및 결과 출력
 scan function에서 인자로 받은 itemset들의 크기가 2 이상이면 연관관계를 만들 수 있으며, support 조건을 만족해야 confidence도 구하기로 했으므로 satisfied_itemset에 대해서 association을 구하는 함수, get_association_support을 실행한다. (Line 155)    
      
@@ -45,7 +47,7 @@ scan function에서 인자로 받은 itemset들의 크기가 2 이상이면 연�
      
 탐색을 마친 tuple에 대해서는 right item 하나를 꺼내 left item에 집어넣는 방식으로 새로운 tuple을 생성, 이를 다시 tuple_list에 집어 넣는다. 이 때 tuple은 내부 index를 이용해 중복된 형태의 tuple을 만들지 않게 된다. 해당 작업과 위 작업을 반복해 더 이상 tuple_list에 꺼낼 수 있는 tuple이 존재하지 않는 경우 get_association_support 함수를 종료하도록 한다.    
     
-<이미지 란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/ConfidenceImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ***
 # Decision Tree Algorithm 구현 (dt.py)
@@ -71,7 +73,7 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
      
 그 뒤 make_tree 함수를 통해 root node를 아래로 확장하며, 이렇게 만들어진 Tree에 대해 test data의 element를 집어넣는 것으로 Class 값을 생성한다. 그 후 output file에 대해 결과값을 작성, 이를 모든 element에 대해 반복한 뒤 프로그램을 종료한다. (Line 329-368)
 
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/TrainDataImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ### 2.Tree Making & Information Gain 도출(make_tree function)
 우선 make_tree function은 node 객체를 인자로 받으며, 해당 객체에는 node에 속한 train data들에 index가 존재한다. 우선 index를 이용해 각 element들에 Class 값을 확인, 그 후 node 객체에 있는 upward_attribute 배열 값을 확인한다.    
@@ -81,8 +83,9 @@ attr1valueB   attr2valueA   ... attrNvalueA  class B
       
 child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하여 child를 만들 수 있는지가 중요하게 여겨진다.     
 이를 위해 기존 parent node 내 element의 class value가 어떻게 분포하는지, child node를 만들었을 때 각 node들의 element class value는 어떻게 분포하는지 조사하여 최적의 child node를 만들어야 한다.     
-이를 위해 parent node의 entropy와 child node의 entropy합을 뺀 Information Gain을 구하고, 모든 child node 경우의 수에 대해 가장 큰 Information Gain을 얻는다. 그리고 이를 통해 Decision Tree는 최적의 child node를 찾을 수 있게 된다.     
-<Information Gain 이미지란>
+이를 위해 parent node의 entropy와 child node의 entropy합을 뺀 Information Gain을 구하고, 모든 child node 경우의 수에 대해 가장 큰 Information Gain을 얻는다. 그리고 이를 통해 Decision Tree는 최적의 child node를 찾을 수 있게 된다. (이는 아래 이미지와 같다)    
+
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/EntropyGain.PNG" width="600px" height="300px" alt="BGM Game"></img>
       
 이를 위해 우선 parent node에 대한 entropy를 구해야하므로 배열 numerator에 내부 element들의 class 분포를 기록, 이를 인자로 준 information_gain 함수를 통해 entropy를 구한다. (Line 152-164)     
      
@@ -93,7 +96,7 @@ child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하�
 그리고 이렇게 구한 attribute로 child node를 생성 및 element를 분배, make_tree function으로 각 child node에 대한 child node를 만들어서 전체 Decision tree를 만든다. (Line 204-245)     
 > 여기서 사용한 attribute의 index를 이용, child node의 upward_attribute에 해당 값을 True로 만들어 주는데 이는 child의 parent가 해당 attribute를 이용해서 이미 나눠졌다는 것을 표시하고 있다. 따라서 node의 upward_attribute 값이 모두 true이면 더 이상 나눠질 수 없다는 것을 의미, 다수결을 통해 node의 class value를 구해준다.
        
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/ChildNodeImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ***
 # DBSCAN Algorithm (Clustering.py)
@@ -115,7 +118,7 @@ object_id  x_position   y_position
      
 우선 가로로 격자를 넣을 때 얼마나 넣을 지 구하기 위해 위에서 구한 최대 x에서 최소 x를 뺀 뒤 radius로 나누도록 한다.(세로는 이를 y로 계산하도록 한다.) 그리고 2중 반복문을 이용해 격자 객체를 생성, 이를 matrix 배열에 넣어주며 결론적으로 아래와 같은 그림처럼 matrix는 나타나게 된다. (Line 307-329) 
 
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/MatrixImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
  
 ### 2. data 배치작업 및 db_scan 진행 (insert_pts_matrix, db_scan_core_point, db_scan_check_point)
 point를 격자에 넣어줄 때, 2차원 배열 matrix에서 격자를 넣어줄 때 사용한 비율로 x, y 값을 보정하는 작업이 필요하다. 이를 위해 각 point에 접근, point 내 x,y에 대해 최소 x,y를 빼준 뒤 radius로 나눠서 보정한 값을 구한다. 그리고 이를 이용해 matrix 내 격자에 해당 point를 집어넣어주도록 한다. (Line 91-109)     
@@ -126,4 +129,4 @@ point를 격자에 넣어줄 때, 2차원 배열 matrix에서 격자를 넣어�
      
 그 뒤 db_scan_core_point는 cluster_pt_area의 다음 point를 찾아 db_scan_check_point를 진행, 이를 cluster_pt_area 내 모든 point에 대해 시행한다. 그리고 모든 point를 순회했으면 output file을 생성해 cluster에 속한 object_id를 file에 기록해준다. 이러한 과정을 목표로 하는 cluster 숫자를 충족할 때 까지 반복한다. (Line 166-176)    
     
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/DataAssignment/ScanPointImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
