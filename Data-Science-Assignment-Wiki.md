@@ -96,7 +96,7 @@ child node를 만들 때, Decision Tree는 얼마나 Class 값을 잘 구분하�
 <이미지란>
 
 ***
-# DBSCAN Algorithm
+# DBSCAN Algorithm (Clustering.py)
 프로그램은 인자로 input file과 Cluster 갯수, Radius, Minimum point를 순서대로 받는다. 그리고 Input file에 있는 데이터를 Radius, Minimum point를 이용해 DBSCAN Clustering을 진행, Cluster 갯수만큼 나누어 output file에 출력하는 작업을 진행한다.    
      
 프로젝트에 있어서 input file은 아래와 같은 형태로 주어지며, output은 Cluster 갯수만큼 작성하며 그 내용은 Cluster에 따라 나눈 object id를 표시한다. 
