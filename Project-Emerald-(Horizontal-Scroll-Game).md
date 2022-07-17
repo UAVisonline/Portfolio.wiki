@@ -106,7 +106,7 @@ Project Emerald는 '모모도라 : 달 아래의 진혼곡'과 같은 횡스크�
 ```
 예시로 Update내 위 코드와 같이 player_state가 standing, running이면서 캐릭터가 행동을 통한 쿨타임이 없으면 커맨드에 따라 string 인자를 가지는 Battle_Action 함수를 호출, player_state의 상태 및 Animator용 변수를 변경한다. 그리고 이를 통해 Animator는 플레이어의 행동 변화를 animation으로 진행, animation_event를 통해 상세한변화를 실제로 구축한다.   
 
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/ProjectEmerald/PlayerAnimatorImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ## 2. 적을 구현하기 위하여
 
@@ -123,7 +123,7 @@ Project Emerald는 '모모도라 : 달 아래의 진혼곡'과 같은 횡스크�
      
 위 Enemy Script를 통해 틀을 만들었으면 Grunt_Swordman, Grunt_Archer와 같이 이를 상속받은 Script를 작성, 상세한 행동을 설정하는 것(Raycast를 통한 공격범위 및 공중에 떠있는지 확인, Animator 설정)으로 실제 적 오브젝트를 게임 내에서 구현할 수 있다.
    
-<이미지란>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/ProjectEmerald/EnemySwordmanImage.PNG" width="1200px" height="600px" alt="BGM Game"></img>
 
 ## 3. 지금 시점에서 프로젝트의 아쉬운 부분은 어디라고 생각하는가? 이를 어떻게 수정해야 좋을까?    
 
