@@ -82,6 +82,50 @@ Project Emerald는 '모모도라 : 달 아래의 진혼곡'과 같은 횡스크�
 
 ### **2. 움직임을 제외한 행동(공격 및 아이템사용)은 어떻게 처리하는가?  (PlayerController Script)**
 
-## 2. 적을 구현하기 위하여 (Enemy Script)
+플레이어 캐릭터의 공격 및 아이템사용과 같은 부분은 Update 함수를 통해 처리하며 여기에는 플레이어의 무적시간, 행동 쿨타임과 같은 시간 값도 Time.deltaTime을 이용해 처리하고 있다. 또한 Update 내 행동 처리도 FixedUpdate 내 움직임 처리와 같이 player_state를 통해 현재 플레이어의 행동을 읽고, 이를 조건으로 삼아 할 수 있는 행동을 정해주는 방식으로 동작한다.   
+     
+```
+200     if (player_state == current_State.S_standing || player_state == current_State.S_running) // 뛰거나 서있으면
+        {
+            if(ready_time>0.0f) // 준비 시간이 있으면 (다른 전투 행동을 할 수 없음)
+            {
+                ready_time -= Time.deltaTime;
+            }
+            if(ready_time<=0.0f) // 준비 시간이 없으면
+            {
+                  ...(커맨드 입력에 따른 행동처리 - Battle_Action 함수 호출)
+            }
+            if (Input.GetKeyDown(KeyCode.Space)) // 점멸
+            {
+                if (Rolling == false)
+                {
+                    Battle_Action("Roll");
+                }
+            }
+        }
+```
+예시로 Update내 위 코드와 같이 player_state가 standing, running이면서 캐릭터가 행동을 통한 쿨타임이 없으면 커맨드에 따라 string 인자를 가지는 Battle_Action 함수를 호출, player_state의 상태 및 Animator용 변수를 변경한다. 그리고 이를 통해 Animator는 플레이어의 행동 변화를 animation으로 진행, animation_event를 통해 상세한변화를 실제로 구축한다.   
 
-## 3. 지금 시점에서 프로젝트의 아쉬운 부분은 어디라고 생각하는가? 이를 어떻게 수정해야 좋을까?
+<이미지란>
+
+## 2. 적을 구현하기 위하여
+
+### **1.부모 스크립트를 통한 틀 만들기 (Enemy Script and Detect_zone Script)**
+
+구현해야 하는 적들은 체력 및 플레이어 탐지, 공격받음, 넉백과 같은 공통적으로 공유하는 기능이 존재한다. 따라서 이를 위해 모든 적 개체들이 상속받을 부모 Script를 만들어야 하며, 이를 Enemy Script와 같은 형태로 구현한다.    
+     
+해당 스크립트에는 위에서 말한 부분을 처리하고자 각 기능을 함수(Damaged_bullet, Damaged_sword, Knockback, detect) 및 변수(detection, hp)로 구현했다.   
+또한 적들중에서도 크기가 큰 개체, 작은 개체, 원거리공격에 대해 무적인 개체 등 다양한 종류의 개체가 있으며 이에 대한 이펙트 처리를 해야하므로 이를 위한 변수(size_big, size_small)를 설정, 함수에서는 필요에 따라 이를 사용하도록 한다.   
+     
+또한 적의 탐지 상태도 플레이어를 완전히 탐지했느냐, 탐지했는데 위치를 모르냐, 탐지했고 위치도 알고 있느냐에 따라 행동이 달라져야 한다. 이를 위한 변수 follow_time, detect_time을 설정하며, 변수의 우선순위에 따라 값이 감소하도록 Update코드를 짠다.    
+    
+또한 탐지를 했는데 위치를 모르면 탐지반경이 넓어져야 하므로 이를 위한 범위 DetectZone을 설정, 이를 위한 Detect Zone을 작성하였다. 해당 Script는 Collider 내 플레이어가 접근하면 Enemy Script의 Detect함수를 실행하여서 적이 다시 플레이어를 탐지하도록 만드는 작업을 실행한다.    
+     
+위 Enemy Script를 통해 틀을 만들었으면 Grunt_Swordman, Grunt_Archer와 같이 이를 상속받은 Script를 작성, 상세한 행동을 설정하는 것(Raycast를 통한 공격범위 및 공중에 떠있는지 확인, Animator 설정)으로 실제 적 오브젝트를 게임 내에서 구현할 수 있다.
+   
+<이미지란>
+
+## 3. 지금 시점에서 프로젝트의 아쉬운 부분은 어디라고 생각하는가? 이를 어떻게 수정해야 좋을까?    
+
+코드 내 충돌과 관련된 부분에서 Raycast들은 Raycastall을 이용해 동작하고 있다. 그러나 RaycastAll은 부딪힌 모든 오브젝트를 검출하고 있으며, 오브젝트 수가 많을수록 연산량이 많아진다.   
+따라서 이를 막기위해 각 오브젝트마다 Tag가 아닌 Layer를 설정하며 이를 Raycast 충돌에 대한 조건으로 주는 방식으로 수정한다면, 연산부분에 있어서 큰 이득을 얻을 수 있을 것이다. 
