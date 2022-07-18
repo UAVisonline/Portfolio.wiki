@@ -3,14 +3,20 @@
 
 # Unity 기반 프로젝트
 
+해당 항목에 존재하는 프로젝트는 Unity 엔진을 이용해 개발을 진행한 프로젝트를 정리해 놓았으며 그 내용은 아래와 같다.
+
 ### [1. 4지선다 BGM 맞추기 게임 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/BGM-Game-Wiki)
 
-### [2. 보드게임 "Clue" 와 숫자야구를 결합한 게임 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/ClueBall-Wiki)
+### [2. 횡스크롤 액션 게임 프로젝트 (Project Emerald)](https://github.com/UAVisonline/Portfolio/wiki/Project-Emerald-(Horizontal-Scroll-Game))
 
-### [3. 게임적 요소를 결합한 간단한 영어단어장 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/Simple_Vocabulary_Application-Wiki)
+### [3. 보드게임 "Clue" 와 숫자야구를 결합한 게임 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/ClueBall-Wiki)
+
+### [4. 게임적 요소를 결합한 간단한 영어단어장 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/Simple_Vocabulary_Application-Wiki)
 
 
 # Data Analysis Project
+
+해당 항목에 존재하는 프로젝트는 여러 Data를 다루면서 이를 특징에 따라 분류하는 프로젝트들이며 그 내용은 아래와 같다.
 
 ### [교내 데이터 사이언스 과목 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Data-Science-Assignment-Wiki)
 
