@@ -9,15 +9,15 @@
 
 ### [2. 횡스크롤 액션 게임 프로젝트 (Project Emerald)](https://github.com/UAVisonline/Portfolio/wiki/Project-Emerald-(Horizontal-Scroll-Game))
 
-### [3. 보드게임 "Clue" 와 숫자야구를 결합한 게임 - UI에 따른 선호도 조사(HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/ClueBall-Wiki)
+### [3. 보드게임 "Clue" 와 숫자야구를 결합한 게임 : UI에 따른 선호도 조사(HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/ClueBall-Wiki)
 
-### [4. 게임요소를 결합한 간단한 영어단어장 - 게임요소가 사용자에게 미치는 영향 분석 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/Simple_Vocabulary_Application-Wiki)
+### [4. 게임요소를 결합한 간단한 영어단어장 : 게임요소가 사용자에게 미치는 영향 분석 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/Simple_Vocabulary_Application-Wiki)
 
-### [5. 졸업프로젝트 : 가상현실과 사용자 신체활동을 결합한 프로젝트 제작](https://github.com/UAVisonline/Portfolio/wiki/Graditude-Project-Wiki-:-VR-Rhythm-Game)
+### [5. 졸업프로젝트 : 가상현실과 사용자 신체활동을 결합한 프로젝트 제작 (작성중)](https://github.com/UAVisonline/Portfolio/wiki/Graditude-Project-Wiki-:-VR-Rhythm-Game)
 
-### [6. 턴제 기반 육성 RPG 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Turn-Based-RPG-Game-Wiki)
+### [6. 턴제 기반 육성 RPG 프로젝트 (작성중)](https://github.com/UAVisonline/Portfolio/wiki/Turn-Based-RPG-Game-Wiki)
 
-### [Ex) 기타 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Other-Project-Wiki)    
+### [Ex) 기타 프로젝트 (작성중)](https://github.com/UAVisonline/Portfolio/wiki/Other-Project-Wiki)    
     
      
      
@@ -30,6 +30,6 @@
 
 ### [1. 교내 데이터 사이언스 과목 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Data-Science-Assignment-Wiki)
 
-### [2. 교내 DBMS 제작 프로젝트]
+### [2. 교내 DBMS 제작 프로젝트 (작성중)]
 
 
