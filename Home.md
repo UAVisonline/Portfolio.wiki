@@ -30,6 +30,6 @@
 
 ### [1. 교내 데이터 사이언스 과목 프로젝트](https://github.com/UAVisonline/Portfolio/wiki/Data-Science-Assignment-Wiki)
 
-### [2. 교내 DBMS 제작 프로젝트 (Wiki 작성중)]
+### [2. 교내 DBMS 제작 프로젝트 (Wiki 작성중)](https://github.com/UAVisonline/Portfolio/wiki/DBMS-Project-Wiki)
 
 
