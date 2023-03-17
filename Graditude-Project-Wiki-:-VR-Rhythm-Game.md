@@ -27,11 +27,23 @@
 
 프로젝트에는 MusicTemplateObject라는 Script가 있으며 해당 Script는 아래와 같은 코드 내용을 통해 위에서 언급한 정보를 저장 및 관리, 사용이 가능하다.
 ```
-9 ~ 28 Line : 위에서 언급한 정보를 AudioClip, GameObject, int, string과 같은 데이터형으로 저장 
-프로그램 내에서는 이 데이터형에 맞는 리소스를 제작자가 넣는 것으로 해당 데이터 리소스를 관리할 수 있다.
-29 ~ 101 Line : 위 데이터를 반환해 다른 Script에서 사용이 가능하게 하는 함수
+10     [TabGroup("UI Component")] [SerializeField] private Sprite album_jacket;
+       ...... // 데이터 변수
+27     [BoxGroup("Director Object")] [SerializeField] private GameObject nothing_director;
+
+29     public Sprite get_album_jacket()
+       ...... //데이터 반환 함수
+96     public GameObject get_nothing_stage()
 ```
 
-### **2. 위 정보를 게임 시스템은 어떻게 처리하는가? (AlbumSelect Script)**
+또한 게임 내 패턴 데이터(MusicPatternObject Script)도 ScriptableObject형식으로 틀을 작성, 패턴 데이터 내 각 노트에 대한 데이터 배열을 넘겨주는 반환함수를 통해 실제 게임과 상호작용 하도록 하였다. 단 해당 ScriptableObject는 제작편의를 위해 아래와 같은 함수가 추가되어있다.   
+
+`1. set_temp_position : 노트 데이터 배열의 위치 구조체 배열값을 읽어서 Vector 위치값을 할당하는 함수 (3번 개선 함수로 변경)`   
+`2. apply_reference : reference TextAsset을 읽어서 노트 데이터의 시간 및 위치 구조체 값을 읽는 함수`   
+`3. amke_pattern_using_reference : 위 2번 함수에서 읽은 시간/위치 구조체 값을 이용해 실제 노트 데이터를 채우는 함수`   
+
+***
+
+### **2. 위 정보를 게임 시스템은 어떻게 처리하는가? (AlbumSelect Script 및 GameStart Script)**
 
 ## 2. 음악에 따른 가상현실 연출 효과 제어
