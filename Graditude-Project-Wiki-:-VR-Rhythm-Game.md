@@ -46,12 +46,14 @@
 
 ### **2. 위 정보를 게임 시스템은 어떻게 처리하는가? (AlbumSelect Script 및 GameStart Script)**
 
+<p align="center"><img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/Select_Screen.PNG" width="600px" height="400px" alt="BGM Game"></img></p>
+
 실제 게임 내에서는 사용자가 위 음악 정보들을 선택할 수 있어야 하며, 이를 위해 게임 내에서 선택 오브젝트가 필요하다. 해당 선택 오브젝트 내에는 AlbumSelect Script가 있으며, 해당 Script에는 노래에 관한 위 ScriptablObject 배열 및 현재 가리키는 노래 index 변수 및 난이도, 연출모드, 멀티선택모드 열거체 변수가 존재한다.  
   
 게임이 시작하면 AlbumSelect Script에서는 위 4가지 변수 4개를 기본값으로 설정하며 function_about_clip_change()라는 함수를 이용해 음악 재생 및 Text UI에 해당 음악에 대한 정보를 반영한다. 그 뒤 앞, 뒤 버튼을 이용해 index값을 변환하고 위 함수를 다시 실행해 정보를 변경, 난이도 및 연출, 멀티플레이 버튼을 누르는 것으로 열거체 변수를 변경한다.  
   
 그 뒤 플레이할 음악 및 난이도, 연출유무를 고르고 게임시작을 누르면 GameStart Script에서 AlbumSelect Script 정보를 가져와 GameManager에 집어 넣은후 Play field로 전환한다. Play field에서는 GameManager에서 방금 받아온 정보를 읽어 음악 및 노트, 연출장치를 미리 생성하며, 3가지 모두 생성이 되었을 때 음악을 실행시켜서 노트 및 연출장치를 시간에 맞춰 동작시킨다.  
   
-
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/AlbumSelect%20Img.PNG" width="1000px" height="600px" alt="BGM Game"></img>
 
 ## 2. 음악에 따른 가상현실 연출 효과 제어
