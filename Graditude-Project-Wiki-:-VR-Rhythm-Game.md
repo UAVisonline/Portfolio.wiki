@@ -108,3 +108,21 @@ function
 ***
 
 ### **2.연출 관리자를 통한 연출 제어 (DirectorObject)**
+
+GameManager가 실제 Game Scene으로 이동하게 되는 경우, 위에서 말한대로 노트 패턴 및 연출장치를 만든다고 하였다. 이 때 연출장치는 1-1에 5번 항목이 GameManager StageObject에 들어가게 되며, 이를 Game Scene 내 GetDirector Object가 GameManager의 making_Stage function을 호출하는 방식으로 생성된다.   
+   
+making_Stage function은 연출장치를 생성한 뒤 GameManager의 game_director 변수를 true로 만들어 연출장치가 준비되었다는 것을 전달, 노트패턴도 비슷한 방식을 통해 준비가 되었다는 것을 GameManager에게 전달하여 2개의 변수가 모두 true인 경우 실제 음악을 재생하게 된다.   
+
+이 때 GameManager는 연출장치 DirectorObject에게 현재 음악의 재생시간을 매 프레임마다 변수로 전달한다. 그리고 DirectorObject는 이를 이용해 자신에게 입력된 연출을 확인, 음악의 시간이 연출이 발생되어야할 시간을 넘었을 경우 해당 연출을 재생하는 방식으로 작동한다. (DirectorObject.cs : Direct_update function)   
+
+DirectorObject Script는 direct_information 직렬화 구조체를 포함하고 있으며, 해당 구조체는 명령어(string), 실행지점(float), 정수인자 및 실수인자, 재생용 정수인자 5가지 값을 가지고 있다. 연출제작자는 DirectorObject 내 해당 구조체 배열을 채워 넣는 것으로 어떤 연출을 어떻게 재생할 지 작성이 가능하다.    
+   
+DirectorObject는 위 3가지 연출오브젝트를 List 형태로 참조하고 있으며 구조체의 정수인자 및 명령어를 이용해 특정 연출오브젝트의 접근 및 함수호출이 가능하다. 이를 이용해 음악의 특정 시점에서 연출오브젝트를 재생/정지/연출변경하는 것이 가능하며, Direct_update function의 내용을 추가하는 것으로 새로운 공통 연출명령을 추가하는 것이 가능하다. 
+
+- DirectObject의 function을 오버라이딩 하는 것으로 개별 연출 오브젝트의 세세한 명령을 내리는 것이 가능, 이는 공통 연출명령 '**GameObject_function**'으로 처리
+
+- 노래에 따른 메인광원 및 Skybox가 다를 수 있음, 이는 DirectorObject의 sun_object, first_skybox 변수를 이용해 조정할 수 있으며 이를 위한 공통 연출명령도 존재
+
+- 추상화된 3가지 연출오브젝트는 각기 다른 공통 연출명령을 사용, 따라서 Particle에 대해 DirectObject 명령을 사용하는 것은 시스템 상 불가능
+
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/DirectorObject.PNG" width="1200px" height="600px"></img>
