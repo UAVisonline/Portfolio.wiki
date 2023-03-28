@@ -58,7 +58,51 @@
 <img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/AlbumSelect%20Img.PNG" width="1000px" height="600px" alt="BGM Game"></img>
 
 ## 2. 음악에 따른 가상현실 연출 효과 제어
+<적절한 img>    
+GameManager는 실제 게임 플레이 Scene으로 이동하게 되는 경우, 1-1에서 언급한 5번 연출감독오브젝트를 노래에 따라 불러오게 된다.   
+해당 연출감독 오브젝트는 노래에 따른 다양한 가상연출을 가지고 있으며 이를 적절한 시점에 맞추어 발동하는 방식으로 작동한다.   
+아래 2가지 항목을 통해 해당 방식을 어떻게 만들었는지 설명하고자 한다.   
+
 ### **1.가상현실 연출의 추상화**
+
+노래 내 가상 연출은 불, 새로운 빛, 하늘교체, 오브젝트의 색깔변경 외 다양한 연출들이 존재한다. 이러한 연출을 관리하고자 우선 각 연출을 공통요소로 묶어서 정리하고자 했으며, **아래 3가지**로 가상 연출을 정리할 수 있었다.  
+
+`1. 빛과 같은 광원을 가진 연출오브젝트(LightObject.cs)`   
+`2. 파티클 효과를 생성하는 연출오브젝트(ParticleDirectObject.cs)`   
+`3. 그 외 효과를 보여주는 연출오브젝트(DirectGameObject.cs)`   
+   
+각 연출 오브젝트는 필수 Component를 요구하며, 이를 이용해 연출을 구현/재생한다.   
+또한 기본적인 function이 연출 오브젝트 마다 따로 존재하며 이를 정리하면 아래와 같다.
+
+```
+광원연출 오브젝트 (LightObject.cs)
+
+필수Component : Unity Light Component (Unity 내 광원 Component를 이용해 게임 내 광원 연출을 적용)
+권장Component : Reference GameObject (위 발광효과를 가진 오브젝트를 만들고 싶으면 해당 GameObject Reference가 필요)
+
+function
+- set_color_instant(Color color) : 매개변수 color값으로 광원의 색깔 변경,  
+또한 Ref GameObject가 존재하는 경우 해당 Object의 material EmissionColor도 해당 color로 변경
+``` 
+
+```
+파티클 오브젝트 (ParticleDirectObject.cs)
+
+필수Component : Unity ParticleSystem Component List (파티클효과를 재생하는 Unity Component를 이용해 게임 내 파티클 연출)
+
+function
+- play & stop : 위 Component List 내 모든 파티클 효과를 재생 혹은 중단
+```
+
+```
+연출오브젝트 (DirectGameObject.cs)
+
+권장 Component : Unity Animator Component (오브젝트의 애니메이션을 바꿀경우 사용해야하나, 애니메이션을 바꿀 필요없는 오브젝트의 경우에는 사용하지 않음)
+
+function
+- play_animation(string name) : name이름의 Animation을 실행해서 적용, 위 Animator Component가 필요
+- function0~4 : 가상함수, 상속한 Script에서 오버라이딩해 상세 내용을 구현 
+```
 
 ***
 
