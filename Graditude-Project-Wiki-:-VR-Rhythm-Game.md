@@ -47,7 +47,7 @@
 
 ### **2. 위 정보를 게임 시스템은 어떻게 처리하는가? (AlbumSelect Script 및 GameStart Script)**
 
-<p align="center"><img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/Select_Screen.PNG" width="600px" height="400px" alt="BGM Game"></img></p>
+<p align="center"><img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/Select_Screen.PNG" width="600px" height="400px"></img></p>
 
 실제 게임 내에서는 사용자가 위 음악 정보들을 선택할 수 있어야 하며, 이를 위해 게임 내에서 선택 오브젝트가 필요하다. 해당 선택 오브젝트 내에는 AlbumSelect Script가 있으며, 해당 Script에는 노래에 관한 위 ScriptablObject 배열 및 현재 가리키는 노래 index 변수 및 난이도, 연출모드, 멀티선택모드 열거체 변수가 존재한다.  
   
@@ -55,10 +55,11 @@
   
 그 뒤 플레이할 음악 및 난이도, 연출유무를 고르고 게임시작을 누르면 GameStart Script에서 AlbumSelect Script 정보를 가져와 GameManager에 집어 넣은후 Play field로 전환한다. Play field에서는 GameManager에서 방금 받아온 정보를 읽어 음악 및 노트, 연출장치를 미리 생성하며, 3가지 모두 생성이 되었을 때 음악을 실행시켜서 노트 및 연출장치를 시간에 맞춰 동작시킨다.  
   
-<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/AlbumSelect%20Img.PNG" width="1000px" height="600px" alt="BGM Game"></img>
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/AlbumSelect%20Img.PNG" width="1000px" height="600px"></img>  
 
 ## 2. 음악에 따른 가상현실 연출 효과 제어
-<적절한 img>    
+<img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/DirectObject_Example.PNG" width="1200px" height="400px"></img> 
+
 GameManager는 실제 게임 플레이 Scene으로 이동하게 되는 경우, 1-1에서 언급한 5번 연출감독오브젝트를 노래에 따라 불러오게 된다.   
 해당 연출감독 오브젝트는 노래에 따른 다양한 가상연출을 가지고 있으며 이를 적절한 시점에 맞추어 발동하는 방식으로 작동한다.   
 아래 2가지 항목을 통해 해당 방식을 어떻게 만들었는지 설명하고자 한다.   
