@@ -58,3 +58,8 @@
 <img src="https://github.com/UAVisonline/Portfolio/blob/master/img/GratitudeProject/AlbumSelect%20Img.PNG" width="1000px" height="600px" alt="BGM Game"></img>
 
 ## 2. 음악에 따른 가상현실 연출 효과 제어
+### **1.가상현실 연출의 추상화**
+
+***
+
+### **2.연출 관리자를 통한 연출 제어 (DirectorObject)**
