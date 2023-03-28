@@ -16,7 +16,7 @@
 
 ### [4. 게임요소를 결합한 간단한 영어단어장 : 게임요소가 사용자에게 미치는 영향 분석 (HCI 프로젝트)](https://github.com/UAVisonline/Portfolio/wiki/Simple_Vocabulary_Application-Wiki)
 
-### [5. 졸업프로젝트 : 가상현실과 사용자 신체활동을 결합한 프로젝트 제작 (Wiki 작성중)](https://github.com/UAVisonline/Portfolio/wiki/Graditude-Project-Wiki-:-VR-Rhythm-Game)
+### [5. 졸업프로젝트 : 가상현실과 사용자 신체활동을 결합한 프로젝트 제작](https://github.com/UAVisonline/Portfolio/wiki/Graditude-Project-Wiki-:-VR-Rhythm-Game)
 
 ### [6. 턴제 기반 육성 RPG 프로젝트 (Wiki 작성중)](https://github.com/UAVisonline/Portfolio/wiki/Turn-Based-RPG-Game-Wiki)
 
