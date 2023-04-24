@@ -44,7 +44,7 @@ BaseAmuletScript
 위 부모 클래스를 상속하여 자식 클래스를 만들고, 속성값을 새로 할당하는 것 및 가상함수를 오버라이딩하는 것으로 아래 2가지 Script와 같이 원하는 특성을 구현할 수 있다.
 
 ```
-public class Amulet_002 : BaseAmuletScript (002번 특성 : 획득 즉시 발동되는 경우)
+public class Amulet_002 : BaseAmuletScript (002번 특성 : 획득 즉시 발동되며 다시 발동되지 않음)
 {
     public override void OnAcquire() [부모클래스에 OnAcquire 함수를 오버라이딩함 -> 획득 즉시 아래 내용을 실행]
     {
@@ -59,10 +59,10 @@ public class Amulet_002 : BaseAmuletScript (002번 특성 : 획득 즉시 발동
 
         base.OnDismiss(); [부모클래스 OnDismiss도 발동하여 해당 특성을 잃어버렸음을 고지]
     }
-}
+} => 플레이어의 체력 최대치를 25만큼 즉시 올리는 특성
 ```
 ```
-public class Amulet_048 : BaseAmuletScript (048번 특성 : 특정 타이밍에 발동되는 경우)
+public class Amulet_048 : BaseAmuletScript (048번 특성 : 특정 타이밍이 올 때마다 발동되는 경우)
 {
     public override void OnFunction(Amulet_timing timing) [열거체 변수인 timing을 인자로 받아옴]
     {
