@@ -14,6 +14,11 @@
 * 턴제전투 및 적에 대한 구현
 
 ## 1. Observer 패턴을 통한 특성 구현 및 발동
+<p align="center"><img src="https://github.com/UAVisonline/Portfolio/blob/master/img/TurnBasedDevelopment/Amulet_Example.PNG" width="800px" height="400px"></img></p>
+해당 위키에서 서술하는 게임 프로젝트는 플레이어의 능력치를 Amulet이라 칭하는 특성을 통해 변화시킬 수 있다.      
+
+그리고 프로젝트 내에는 20개이상 고유 특성들이 존재하는데 이를 어떻게 구현하였는지 아래 소항목 2개를 통해 설명하고자 한다.
+
 ### **1. 다양한 특성을 어떻게 유연하게 구현할 것인가? (Inheritance 및 Polymorphism)**
 
 ### **2. 수많은 특성은 어떻게 관리하고 발동시킬 것인가? (Observer패턴을 통한 subscribe/publish)**
